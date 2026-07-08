@@ -188,6 +188,16 @@ function buildRecipientName(address) {
   };
 }
 
+function normalizeParcelWeightForDpd(weight, fallbackWeight) {
+  const normalizedWeight = Number(weight);
+
+  if (!Number.isFinite(normalizedWeight) || normalizedWeight <= 0) {
+    return Math.max(1, Math.ceil(Number(fallbackWeight)));
+  }
+
+  return Math.max(1, Math.ceil(normalizedWeight));
+}
+
 function buildParcelLabelNumber(orderId, parcelIndex = 0) {
   const orderPart = String(orderId)
     .replace(/\D/g, "")
@@ -279,9 +289,14 @@ export function buildOrderShipmentPayload(order) {
     );
   }
 
+  const parcelWeight = normalizeParcelWeightForDpd(
+    shipmentSnapshot.parcelWeightKg,
+    senderConfig.parcelWeight,
+  );
+
   const parcels = Array.from({ length: parcelCount }, (_, index) => ({
     parcelLabelNumber: buildParcelLabelNumber(order.id, index),
-    weight: shipmentSnapshot.parcelWeightKg ?? senderConfig.parcelWeight,
+    weight: parcelWeight,
   }));
 
   return {
