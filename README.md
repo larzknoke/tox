@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## DPD Service Endpoints
+
+Die DPD-Umgebungen unterscheiden sich durch ihre Basis-URL. Wenn du Produktions-Zugangsdaten verwendest, musst du in der Next.js-App auch den Service-Endpunkt passend setzen:
+
+- Development (Test): `https://public-ws-stage.dpd.com/...`
+- Produktion (Live): `https://public-ws.dpd.com/...`
+
+Der Wert wird serverseitig über `DPD_BASE_URL` gesteuert.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
