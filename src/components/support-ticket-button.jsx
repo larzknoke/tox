@@ -185,7 +185,7 @@ export function SupportTicketButton() {
                   }
                   disabled={isPending}
                 >
-                  <SelectTrigger id="support-type">
+                  <SelectTrigger id="support-type" className="w-full">
                     <SelectValue placeholder={t("support.fields.type")} />
                   </SelectTrigger>
                   <SelectContent>

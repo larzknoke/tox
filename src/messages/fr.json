@@ -224,24 +224,13 @@
       "closed": "Fermé"
     },
     "types": {
-      "NON_RECEIPT_OF_PARCEL": "Non-réception de colis",
-      "DELAYED_DELIVERY": "Livraison retardée",
-      "LOST_PARCEL": "Colis perdu",
+      "NON_RECEIPT_OF_PARCEL": "Non réception d’un colis",
       "BILLING_ERROR": "Erreur de facturation",
-      "MISSING_ITEM": "Article manquant",
-      "DAMAGED_ITEM": "Article endommagé",
-      "PARTIAL_DELIVERY": "Livraison partielle",
-      "RETURN_REQUEST": "Demande de retour",
-      "DELIVERY_TRACKING": "Suivi de livraison",
-      "SITE_ACCESS": "Accès au site",
-      "ORDER_VERIFICATION": "Vérification de commande",
-      "DOCUMENT_REQUEST": "Demande de document",
-      "ACCOUNT_CREATION": "Création de compte",
-      "ACCOUNT_UPDATE": "Mise à jour du compte",
-      "STOCK_VERIFICATION": "Vérification du stock",
-      "IT_INCIDENT": "Incident informatique",
+      "MISSING_OR_DAMAGED_ITEM": "Article manquant/endommagé",
+      "RETURN_REQUEST": "Demande de retour/reprise marchandise",
+      "SITE_ACCESS": "Connexion site de commande",
       "ORDER_CANCELLATION": "Annulation de commande",
-      "REPLENISHMENT_ISSUE": "Problème de réapprovisionnement"
+      "ACCOUNT_CREATION_UPDATE": "Création/Mise à jour de compte"
     },
     "admin": {
       "pageTitle": "Tickets support",

@@ -225,23 +225,12 @@
     },
     "types": {
       "NON_RECEIPT_OF_PARCEL": "Non-receipt of parcel",
-      "DELAYED_DELIVERY": "Delayed delivery",
-      "LOST_PARCEL": "Lost parcel",
       "BILLING_ERROR": "Billing error",
-      "MISSING_ITEM": "Missing item",
-      "DAMAGED_ITEM": "Damaged item",
-      "PARTIAL_DELIVERY": "Partial delivery",
+      "MISSING_OR_DAMAGED_ITEM": "Missing or damaged item",
       "RETURN_REQUEST": "Return request",
-      "DELIVERY_TRACKING": "Delivery tracking",
       "SITE_ACCESS": "Site access",
-      "ORDER_VERIFICATION": "Order verification",
-      "DOCUMENT_REQUEST": "Document request",
-      "ACCOUNT_CREATION": "Account creation",
-      "ACCOUNT_UPDATE": "Account update",
-      "STOCK_VERIFICATION": "Stock verification",
-      "IT_INCIDENT": "IT incident",
       "ORDER_CANCELLATION": "Order cancellation",
-      "REPLENISHMENT_ISSUE": "Replenishment issue"
+      "ACCOUNT_CREATION_UPDATE": "Account creation / update"
     },
     "admin": {
       "pageTitle": "Support Tickets",
