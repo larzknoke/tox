@@ -31,7 +31,7 @@
     "tableItems": "Articles",
     "tableTotal": "Total",
     "tableStatus": "Statut",
-    "tableShippedDate": "Date d'expedition",
+    "tableShippedDate": "Date d'expédition",
     "tableDate": "Date",
     "tableActions": "Actions",
     "noOrdersFound": "Aucune commande trouvée.",
@@ -42,26 +42,26 @@
     "downloadInvoice": "Télécharger la facture",
     "downloadDeliveryNote": "Télécharger le bon de livraison PDF",
     "downloadLabel": "Télécharger l'étiquette DPD",
-    "shippingActions": "Actions d'expedition",
+    "shippingActions": "Actions d'expédition",
     "serialNumber": "Numéro de série",
     "serialNumberPlaceholder": "Entrer le numéro de série...",
     "saveSerialNumber": "Enregistrer",
     "serialNumberSaved": "Numéro de série enregistré",
     "serialNumberSaveFailed": "Échec de l'enregistrement du numéro de série",
-    "shippingDialogTitle": "Documents d'expedition",
-    "shippingDialogDescription": "Choisissez les documents d'expedition et les actions a executer pour cette commande.",
-    "shippingDialogDownloadZip": "Telecharger l'etiquette DPD, la facture et le bon de livraison en ZIP",
-    "shippingDialogDownloadLabelOnly": "Telecharger uniquement l'etiquette DPD",
-    "shippingDialogMarkShipped": "Definir le statut sur expediee avec la date d'aujourd'hui",
+    "shippingDialogTitle": "Documents d'expédition",
+    "shippingDialogDescription": "Choisissez les documents d'expédition et les actions à exécuter pour cette commande.",
+    "shippingDialogDownloadZip": "Télécharger l'étiquette DPD, la facture et le bon de livraison en ZIP",
+    "shippingDialogDownloadLabelOnly": "Télécharger uniquement l'étiquette DPD",
+    "shippingDialogMarkShipped": "Définir le statut sur expédiée avec la date d'aujourd'hui",
     "shippingDialogNotifyCustomer": "Notifier le client",
-    "shippingDialogDownloadRequired": "Veuillez selectionner une option de telechargement.",
-    "shippingDialogActionRequired": "Veuillez selectionner au moins une action.",
-    "shippingDialogConfirm": "Executer l'action d'expedition",
+    "shippingDialogDownloadRequired": "Veuillez sélectionner une option de téléchargement.",
+    "shippingDialogActionRequired": "Veuillez sélectionner au moins une action.",
+    "shippingDialogConfirm": "Exécuter l'action d'expédition",
     "shippingDialogProcessing": "Traitement...",
-    "shippingZipDownloaded": "ZIP d'expedition telecharge",
-    "shippingActionCompleted": "Action d'expedition terminee",
-    "shippingActionCompletedWithWarning": "Action d'expedition terminee avec avertissement",
-    "shippingCustomerNotificationFailed": "La notification client n'a pas pu etre envoyee",
+    "shippingZipDownloaded": "ZIP d'expédition téléchargé",
+    "shippingActionCompleted": "Action d'expédition terminée",
+    "shippingActionCompletedWithWarning": "Action d'expédition terminée avec avertissement",
+    "shippingCustomerNotificationFailed": "La notification client n'a pas pu être envoyée",
     "deleteOrder": "Supprimer la commande",
     "statusUpdated": "Statut mis à jour",
     "statusUpdateFailed": "Échec de la mise à jour du statut",
@@ -98,7 +98,7 @@
     "ticketsTotal": "billets au total",
     "statusLabels": {
       "IN_PROGRESS": "En cours",
-      "SHIPPED": "Expediee"
+      "SHIPPED": "Expédiée"
     }
   },
   "pdf": {
@@ -112,7 +112,7 @@
       "email": "E-Mail",
       "billingAddress": "Adresse de facturation",
       "deliveryAddress": "Adresse de livraison",
-      "taxId": "Numero d'identification fiscale",
+      "taxId": "Numéro d'identification fiscale",
       "tel": "Tel",
       "items": "Articles",
       "product": "Produit",
@@ -129,14 +129,14 @@
       "parcelOther": "colis",
       "uponRequest": "Sur devis",
       "totalInclShippingExclVat": "Total livraison incluse (HT)",
-      "invoiceDetails": "Details de facture",
+      "invoiceDetails": "Détails de facture",
       "invoiceNo": "No de facture",
       "invoiceDate": "Date de facture",
       "amount": "Montant",
       "serialNumber": "Numéro de série",
       "statusLabels": {
         "IN_PROGRESS": "En cours",
-        "SHIPPED": "Expediee"
+        "SHIPPED": "Expédiée"
       }
     },
     "deliveryNote": {
@@ -144,14 +144,14 @@
       "date": "Date",
       "orderName": "Nom de commande",
       "orderDate": "Date de commande",
-      "shippedDate": "Date d'expedition",
+      "shippedDate": "Date d'expédition",
       "status": "Statut",
       "customer": "Client",
       "name": "Nom",
       "email": "E-Mail",
       "billingAddress": "Adresse de facturation",
       "deliveryAddress": "Adresse de livraison",
-      "taxId": "Numero d'identification fiscale",
+      "taxId": "Numéro d'identification fiscale",
       "tel": "Tel",
       "items": "Articles",
       "product": "Produit",
@@ -170,26 +170,26 @@
       "na": "—",
       "statusLabels": {
         "IN_PROGRESS": "En cours",
-        "SHIPPED": "Expediee"
+        "SHIPPED": "Expédiée"
       }
     }
   },
   "email": {
     "orderShipped": {
-      "subject": "Votre commande a ete expediee",
-      "title": "Commande expediee",
+      "subject": "Votre commande a été expédiée",
+      "title": "Commande expédiée",
       "greeting": "Bonjour",
-      "intro": "Votre commande a ete expediee. Vous trouverez ci-dessous les informations principales.",
+      "intro": "Votre commande a été expédiée. Vous trouverez ci-dessous les informations principales.",
       "orderName": "Nom de commande",
-      "orderNumber": "Numero de commande",
+      "orderNumber": "Numéro de commande",
       "customer": "Client",
       "email": "E-Mail",
-      "shippedDate": "Date d'expedition",
+      "shippedDate": "Date d'expédition",
       "status": "Statut",
-      "closing": "Cette notification a ete generee automatiquement par le systeme tox shop.",
+      "closing": "Cette notification a été générée automatiquement par le système tox shop.",
       "statusLabels": {
         "IN_PROGRESS": "En cours",
-        "SHIPPED": "Expediee"
+        "SHIPPED": "Expédiée"
       }
     }
   },
@@ -310,7 +310,7 @@
     "fields": {
       "firstName": "Prénom *",
       "lastName": "Nom *",
-      "company": "Société *",
+      "company": "Organisation *",
       "vat": "Numéro d'identification fiscale",
       "address1": "Adresse ligne 1 *",
       "address2": "Adresse ligne 2",
@@ -390,7 +390,7 @@
         "label": "Libellé *",
         "firstName": "Prénom *",
         "lastName": "Nom *",
-        "company": "Société *",
+        "company": "Organisation *",
         "vat": "Numéro d'identification fiscale",
         "address1": "Adresse ligne 1 *",
         "address2": "Adresse ligne 2",
@@ -449,8 +449,8 @@
     "signUp": "S'inscrire"
   },
   "signup": {
-    "title": "Creer un compte",
-    "subtitle": "Completez les trois etapes pour enregistrer votre compte tox",
+    "title": "Créer un compte",
+    "subtitle": "Complétez les trois étapes pour enregistrer votre compte tox",
     "steps": {
       "1": "Utilisateur",
       "2": "Adresse de livraison",
@@ -461,17 +461,17 @@
       "email": "E-mail",
       "password": "Mot de passe",
       "confirmPassword": "Confirmer le mot de passe",
-      "label": "Libelle",
-      "firstName": "Prenom",
+      "label": "Libellé",
+      "firstName": "Prénom",
       "lastName": "Nom",
-      "company": "Societe",
+      "company": "Organisation",
       "vatOptional": "TVA (optionnel)",
       "address1": "Adresse ligne 1",
       "address2Optional": "Adresse ligne 2 (optionnel)",
       "postalCode": "Code postal",
       "city": "Ville",
       "country": "Pays",
-      "phone": "Telephone"
+      "phone": "Téléphone"
     },
     "placeholders": {
       "name": "Jean Dupont",
@@ -480,40 +480,40 @@
     },
     "deliveryTitle": "Adresse de livraison",
     "billingTitle": "Adresse de facturation",
-    "sameAsDelivery": "L'adresse de facturation est identique a l'adresse de livraison",
-    "alreadyHaveAccount": "Vous avez deja un compte ?",
+    "sameAsDelivery": "L'adresse de facturation est identique à l'adresse de livraison",
+    "alreadyHaveAccount": "Vous avez déjà un compte ?",
     "buttons": {
       "back": "Retour",
       "next": "Suivant",
       "complete": "Finaliser l'inscription",
-      "creating": "Creation du compte...",
+      "creating": "Création du compte...",
       "signIn": "Connexion",
-      "backToSignIn": "Retour a la connexion"
+      "backToSignIn": "Retour à la connexion"
     },
     "validation": {
       "nameEmailRequired": "Veuillez renseigner le nom et l'e-mail",
       "passwordsRequired": "Veuillez renseigner le mot de passe et sa confirmation",
-      "passwordMinLength": "Le mot de passe doit contenir au moins 8 caracteres",
+      "passwordMinLength": "Le mot de passe doit contenir au moins 8 caractères",
       "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
       "addressRequiredFields": "Veuillez remplir tous les champs obligatoires : {fields}"
     },
     "feedback": {
-      "registrationSuccess": "Inscription reussie. Verifiez votre e-mail puis attendez la validation admin.",
+      "registrationSuccess": "Inscription réussie. Vérifiez votre e-mail puis attendez la validation admin.",
       "genericError": "Une erreur inattendue est survenue",
       "signupError": "Une erreur est survenue",
-      "addressSaveError": "Compte cree, mais les adresses n'ont pas pu etre enregistrees. Veuillez contacter le support."
+      "addressSaveError": "Compte créé, mais les adresses n'ont pas pu être enregistrées. Veuillez contacter le support."
     },
     "completed": {
-      "title": "Inscription terminee",
-      "subtitle": "Verifiez votre e-mail puis attendez la validation admin",
-      "verificationSent": "Nous avons envoye un lien de confirmation a {email}.",
-      "waitForApproval": "Apres verification de l'e-mail, votre compte restera en attente jusqu'a la validation d'un administrateur.",
-      "spamHint": "Vous n'avez pas recu l'e-mail ? Verifiez aussi votre dossier spam."
+      "title": "Inscription terminée",
+      "subtitle": "Vérifiez votre e-mail puis attendez la validation admin",
+      "verificationSent": "Nous avons envoyé un lien de confirmation à {email}.",
+      "waitForApproval": "Après vérification de l'e-mail, votre compte restera en attente jusqu'à la validation d'un administrateur.",
+      "spamHint": "Vous n'avez pas reçu l'e-mail ? Vérifiez aussi votre dossier spam."
     }
   },
   "signin": {
     "title": "Bon retour",
-    "subtitle": "Connectez-vous a votre compte tox",
+    "subtitle": "Connectez-vous à votre compte tox",
     "fields": {
       "email": "E-mail",
       "password": "Mot de passe"
@@ -521,7 +521,7 @@
     "placeholders": {
       "email": "nom@example.com"
     },
-    "forgotPassword": "Mot de passe oublie ?",
+    "forgotPassword": "Mot de passe oublié ?",
     "rememberMe": "Se souvenir de moi",
     "noAccount": "Vous n'avez pas de compte ?",
     "buttons": {
@@ -531,15 +531,15 @@
     },
     "errors": {
       "invalidCredentials": "E-mail ou mot de passe invalide",
-      "blocked": "Votre compte est actuellement bloque. Si vous venez de vous inscrire, veuillez verifier votre e-mail puis attendre la validation admin.",
+      "blocked": "Votre compte est actuellement bloqué. Si vous venez de vous inscrire, veuillez vérifier votre e-mail puis attendre la validation admin.",
       "generic": "Une erreur est survenue",
       "unexpected": "Une erreur inattendue est survenue"
     }
   },
   "forgotPassword": {
-    "title": "Mot de passe oublie ?",
-    "subtitle": "Saisissez votre e-mail pour reinitialiser votre mot de passe",
-    "subtitleSuccess": "Nous vous avons envoye un e-mail",
+    "title": "Mot de passe oublié ?",
+    "subtitle": "Saisissez votre e-mail pour réinitialiser votre mot de passe",
+    "subtitleSuccess": "Nous vous avons envoyé un e-mail",
     "fields": {
       "email": "Adresse e-mail"
     },
@@ -547,17 +547,17 @@
       "email": "nom@example.com"
     },
     "sent": {
-      "line1": "Nous avons envoye un lien de reinitialisation a",
-      "line2": "Consultez votre boite mail et suivez les instructions.",
-      "line3": "Vous n'avez pas recu d'e-mail ? Verifiez vos spams ou reessayez."
+      "line1": "Nous avons envoyé un lien de réinitialisation à",
+      "line2": "Consultez votre boîte mail et suivez les instructions.",
+      "line3": "Vous n'avez pas reçu d'e-mail ? Vérifiez vos spams ou réessayez."
     },
     "buttons": {
       "sendLink": "Envoyer le lien",
       "sending": "Envoi...",
-      "backToSignIn": "Retour a la connexion"
+      "backToSignIn": "Retour à la connexion"
     },
     "feedback": {
-      "emailSent": "E-mail envoye. Verifiez votre boite de reception."
+      "emailSent": "E-mail envoyé. Vérifiez votre boîte de réception."
     },
     "errors": {
       "generic": "Une erreur est survenue",
@@ -565,89 +565,89 @@
     }
   },
   "resetPassword": {
-    "title": "Definir un nouveau mot de passe",
-    "titleSuccess": "Mot de passe reinitialise",
+    "title": "Définir un nouveau mot de passe",
+    "titleSuccess": "Mot de passe réinitialisé",
     "subtitle": "Saisissez votre nouveau mot de passe",
-    "subtitleSuccess": "Votre mot de passe a ete reinitialise avec succes",
+    "subtitleSuccess": "Votre mot de passe a été réinitialisé avec succès",
     "loading": "Chargement...",
     "fields": {
       "newPassword": "Nouveau mot de passe",
       "confirmPassword": "Confirmer le mot de passe"
     },
     "placeholders": {
-      "newPassword": "Au moins 8 caracteres",
-      "confirmPassword": "Repetez le mot de passe"
+      "newPassword": "Au moins 8 caractères",
+      "confirmPassword": "Répétez le mot de passe"
     },
     "success": {
-      "line1": "Votre mot de passe a ete reinitialise avec succes.",
-      "line2": "Vous allez etre redirige vers la page de connexion sous peu..."
+      "line1": "Votre mot de passe a été réinitialisé avec succès.",
+      "line2": "Vous allez être redirigé vers la page de connexion sous peu..."
     },
     "buttons": {
-      "resetPassword": "Reinitialiser le mot de passe",
+      "resetPassword": "Réinitialiser le mot de passe",
       "saving": "Enregistrement...",
-      "backToSignIn": "Retour a la connexion",
+      "backToSignIn": "Retour à la connexion",
       "requestNewLink": "Demander un nouveau lien"
     },
     "feedback": {
-      "success": "Mot de passe reinitialise avec succes !"
+      "success": "Mot de passe réinitialisé avec succès !"
     },
     "errors": {
-      "invalidOrExpired": "Le lien de reinitialisation est invalide ou expire. Veuillez en demander un nouveau.",
-      "invalidOrExpiredShort": "Lien invalide ou expire",
-      "noToken": "Aucun jeton trouve. Veuillez demander un nouveau lien.",
+      "invalidOrExpired": "Le lien de réinitialisation est invalide ou expiré. Veuillez en demander un nouveau.",
+      "invalidOrExpiredShort": "Lien invalide ou expiré",
+      "noToken": "Aucun jeton trouvé. Veuillez demander un nouveau lien.",
       "passwordsMismatch": "Les mots de passe ne correspondent pas",
-      "passwordTooShort": "Le mot de passe doit contenir au moins 8 caracteres",
+      "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères",
       "generic": "Une erreur est survenue",
       "unexpected": "Une erreur inattendue est survenue"
     }
   },
   "verifyEmail": {
-    "titleVerifying": "Verification de l'e-mail...",
-    "titleSuccess": "E-mail verifie !",
-    "titleError": "Echec de verification",
+    "titleVerifying": "Vérification de l'e-mail...",
+    "titleSuccess": "E-mail vérifié !",
+    "titleError": "Échec de vérification",
     "subtitleVerifying": "Veuillez patienter un instant.",
-    "subtitleSuccess": "Votre compte a ete active.",
-    "subtitleError": "La verification de l'e-mail a echoue.",
-    "successMessage": "Votre adresse e-mail a ete verifiee avec succes. Vous serez redirige vers la page de connexion sous peu.",
-    "errorHelp": "Veuillez reessayer ou contacter le support.",
+    "subtitleSuccess": "Votre compte a été activé.",
+    "subtitleError": "La vérification de l'e-mail a échoué.",
+    "successMessage": "Votre adresse e-mail a été vérifiée avec succès. Vous serez redirigé vers la page de connexion sous peu.",
+    "errorHelp": "Veuillez réessayer ou contacter le support.",
     "buttons": {
-      "goToSignIn": "Aller a la connexion"
+      "goToSignIn": "Aller à la connexion"
     },
     "errors": {
-      "noToken": "Aucun jeton de verification trouve.",
-      "failed": "La verification a echoue.",
+      "noToken": "Aucun jeton de vérification trouvé.",
+      "failed": "La vérification a échoué.",
       "unexpected": "Une erreur inattendue est survenue."
     }
   },
   "verifyEmailPending": {
     "titleApprovalPending": "Compte en attente de validation",
-    "titleVerificationRequired": "Verification de l'e-mail requise",
-    "subtitleApprovalPending": "Votre compte necessite une validation admin",
-    "subtitleVerificationRequired": "Veuillez verifier votre adresse e-mail",
-    "infoApprovalPending": "La verification de votre e-mail est terminee. Un administrateur doit approuver votre compte avant que vous puissiez vous connecter.",
-    "infoVerificationRequired": "Votre compte a ete cree, mais votre adresse e-mail n'a pas encore ete verifiee.",
-    "sentPrefix": "Nous avons envoye un lien de verification a",
-    "nextStepsTitle": "Prochaine etape :",
-    "activationStepsTitle": "Pour activer completement votre compte :",
+    "titleVerificationRequired": "Vérification de l'e-mail requise",
+    "subtitleApprovalPending": "Votre compte nécessite une validation admin",
+    "subtitleVerificationRequired": "Veuillez vérifier votre adresse e-mail",
+    "infoApprovalPending": "La vérification de votre e-mail est terminée. Un administrateur doit approuver votre compte avant que vous puissiez vous connecter.",
+    "infoVerificationRequired": "Votre compte a été créé, mais votre adresse e-mail n'a pas encore été vérifiée.",
+    "sentPrefix": "Nous avons envoyé un lien de vérification à",
+    "nextStepsTitle": "Prochaine étape :",
+    "activationStepsTitle": "Pour activer complètement votre compte :",
     "approvalSteps": {
       "step1": "Attendez qu'un administrateur examine votre inscription",
-      "step2": "Vous recevrez un e-mail une fois votre compte approuve",
+      "step2": "Vous recevrez un e-mail une fois votre compte approuvé",
       "step3": "Connectez-vous ensuite"
     },
     "verificationSteps": {
-      "step1": "Verifiez votre boite e-mail",
-      "step2": "Cliquez sur le lien de verification",
+      "step1": "Vérifiez votre boîte e-mail",
+      "step2": "Cliquez sur le lien de vérification",
       "step3": "Revenez ici ou reconnectez-vous"
     },
-    "spamHint": "Vous n'avez pas recu l'e-mail ? Verifiez aussi votre dossier spam.",
+    "spamHint": "Vous n'avez pas reçu l'e-mail ? Vérifiez aussi votre dossier spam.",
     "buttons": {
       "login": "Connexion",
-      "backToHome": "Retour a l'accueil"
+      "backToHome": "Retour à l'accueil"
     }
   },
   "adminProducts": {
     "pageTitle": "Produits",
-    "searchPlaceholder": "Rechercher par reference ou nom...",
+    "searchPlaceholder": "Rechercher par référence ou nom...",
     "newProduct": "Nouveau produit",
     "cancel": "Annuler",
     "save": "Enregistrer",
@@ -655,7 +655,7 @@
     "delete": "Supprimer",
     "deleting": "Suppression...",
     "deleteTitle": "Supprimer le produit",
-    "deleteDescription": "Voulez-vous vraiment supprimer {reference} ? Cette action est irreversible.",
+    "deleteDescription": "Voulez-vous vraiment supprimer {reference} ? Cette action est irréversible.",
     "status": {
       "active": "Actif",
       "inactive": "Inactif",
@@ -663,21 +663,21 @@
       "unavailable": "Indisponible"
     },
     "toast": {
-      "created": "Produit cree avec succes.",
-      "createFailed": "Echec de la creation du produit.",
-      "updated": "Produit mis a jour avec succes.",
-      "updateFailed": "Echec de la mise a jour du produit.",
-      "deleted": "Produit supprime.",
-      "deleteFailed": "Echec de la suppression du produit."
+      "created": "Produit créé avec succès.",
+      "createFailed": "Échec de la création du produit.",
+      "updated": "Produit mis à jour avec succès.",
+      "updateFailed": "Échec de la mise à jour du produit.",
+      "deleted": "Produit supprimé.",
+      "deleteFailed": "Échec de la suppression du produit."
     },
     "table": {
-      "reference": "Reference",
+      "reference": "Référence",
       "name": "Nom",
       "description": "Description",
       "pricePerPack": "Prix / Pack",
       "qtyPerPack": "Qt / Pack",
       "status": "Statut",
-      "noProducts": "Aucun produit trouve.",
+      "noProducts": "Aucun produit trouvé.",
       "noDescription": "-",
       "editAria": "Modifier le produit",
       "deleteAria": "Supprimer le produit"
@@ -685,26 +685,26 @@
     "form": {
       "newTitle": "Nouveau produit",
       "editTitle": "Modifier le produit",
-      "reference": "Reference *",
+      "reference": "Référence *",
       "referencePlaceholder": "BOFBSM",
       "qtyPerPack": "Qt par pack *",
       "qtyPerPackPlaceholder": "1000",
       "name": "Nom *",
-      "namePlaceholder": "BOCA SANS COUPE PERFORE",
+      "namePlaceholder": "BOCA SANS COUPE PERFORÉ",
       "description": "Description",
       "descriptionPlaceholder": "Description courte du produit",
       "pricePerPack": "Prix par pack (EUR, HT) *",
       "pricePerPackPlaceholder": "42.50",
       "active": "Actif",
       "saveChanges": "Enregistrer les modifications",
-      "createProduct": "Creer le produit"
+      "createProduct": "Créer le produit"
     }
   },
   "cookieBanner": {
-    "title": "Cookies & Confidentialite",
-    "description": "Nous utilisons des cookies essentiels pour fournir et securiser ce service. L'acces a la connexion, l'inscription, la boutique et le paiement est possible uniquement apres acceptation de notre politique de confidentialite.",
-    "privacyLink": "Lire la politique de confidentialite",
-    "accept": "Accepter la politique de confidentialite",
+    "title": "Cookies & Confidentialité",
+    "description": "Nous utilisons des cookies essentiels pour fournir et sécuriser ce service. L'accès à la connexion, l'inscription, la boutique et le paiement est possible uniquement après acceptation de notre politique de confidentialité.",
+    "privacyLink": "Lire la politique de confidentialité",
+    "accept": "Accepter la politique de confidentialité",
     "accepting": "Enregistrement..."
   }
 }
