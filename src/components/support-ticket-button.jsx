@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { MessageCircleQuestionMark } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
@@ -232,6 +233,11 @@ export function SupportTicketButton() {
             </div>
 
             <DialogFooter>
+              <Button type="button" variant="ghost" asChild>
+                <Link href="/account/support">
+                  {t("support.user.openMyTickets")}
+                </Link>
+              </Button>
               <Button
                 type="button"
                 variant="outline"

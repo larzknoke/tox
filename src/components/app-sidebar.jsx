@@ -105,6 +105,11 @@ export function AppSidebar() {
   const userItems = [
     { title: t("nav.myAccount"), url: "/account", icon: User },
     { title: t("nav.myOrders"), url: "/account/orders", icon: ShoppingBag },
+    {
+      title: t("nav.myTickets"),
+      url: "/account/support",
+      icon: MessageCircleQuestionMark,
+    },
   ];
 
   const handleLogout = async () => {

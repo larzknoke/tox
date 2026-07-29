@@ -7,6 +7,7 @@
     "account": "Account",
     "myAccount": "My Account",
     "myOrders": "My Orders",
+    "myTickets": "My Tickets",
     "admin": "Admin",
     "users": "Users",
     "products": "Products",
@@ -245,6 +246,11 @@
       "userId": "User ID",
       "statusUpdated": "Ticket status updated",
       "statusUpdateFailed": "Failed to update ticket status"
+    },
+    "user": {
+      "pageTitle": "My Support Tickets",
+      "noTickets": "You do not have any support tickets yet.",
+      "openMyTickets": "My Tickets"
     }
   },
   "shop": {

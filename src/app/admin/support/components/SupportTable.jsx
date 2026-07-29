@@ -38,7 +38,12 @@ const statusVariant = {
   closed: "outline",
 };
 
-export default function SupportTable({ tickets: initialTickets }) {
+export default function SupportTable({
+  tickets: initialTickets,
+  canEditStatus = true,
+  emptyTextKey = "support.admin.noTickets",
+  showReporterColumns = true,
+}) {
   const { locale, t } = useLocale();
   const [tickets, setTickets] = useState(initialTickets);
   const [search, setSearch] = useState("");
@@ -52,15 +57,15 @@ export default function SupportTable({ tickets: initialTickets }) {
       const matchesSearch =
         ticket.subject.toLowerCase().includes(term) ||
         ticket.description.toLowerCase().includes(term) ||
-        ticket.name.toLowerCase().includes(term) ||
-        ticket.email.toLowerCase().includes(term) ||
+        (showReporterColumns && ticket.name.toLowerCase().includes(term)) ||
+        (showReporterColumns && ticket.email.toLowerCase().includes(term)) ||
         String(ticket.id).includes(term);
       const matchesStatus =
         statusFilter === "all" || ticket.status === statusFilter;
 
       return matchesSearch && matchesStatus;
     });
-  }, [tickets, search, statusFilter]);
+  }, [tickets, search, showReporterColumns, statusFilter]);
 
   function handleStatusChange(ticketId, status) {
     startTransition(async () => {
@@ -111,8 +116,12 @@ export default function SupportTable({ tickets: initialTickets }) {
               <TableHead>#</TableHead>
               <TableHead>{t("support.fields.subject")}</TableHead>
               <TableHead>{t("support.fields.type")}</TableHead>
-              <TableHead>{t("support.fields.name")}</TableHead>
-              <TableHead>{t("support.fields.email")}</TableHead>
+              {showReporterColumns ? (
+                <TableHead>{t("support.fields.name")}</TableHead>
+              ) : null}
+              {showReporterColumns ? (
+                <TableHead>{t("support.fields.email")}</TableHead>
+              ) : null}
               <TableHead>{t("support.fields.status")}</TableHead>
               <TableHead>{t("support.admin.createdAt")}</TableHead>
               <TableHead>{t("support.admin.actions")}</TableHead>
@@ -127,8 +136,12 @@ export default function SupportTable({ tickets: initialTickets }) {
                     {ticket.subject}
                   </TableCell>
                   <TableCell>{t(`support.types.${ticket.type}`)}</TableCell>
-                  <TableCell>{ticket.name}</TableCell>
-                  <TableCell>{ticket.email}</TableCell>
+                  {showReporterColumns ? (
+                    <TableCell>{ticket.name}</TableCell>
+                  ) : null}
+                  {showReporterColumns ? (
+                    <TableCell>{ticket.email}</TableCell>
+                  ) : null}
                   <TableCell>
                     <Badge
                       variant={statusVariant[ticket.status] ?? "secondary"}
@@ -152,24 +165,26 @@ export default function SupportTable({ tickets: initialTickets }) {
                       >
                         {t("support.admin.details")}
                       </Button>
-                      <Select
-                        value={ticket.status}
-                        onValueChange={(status) =>
-                          handleStatusChange(ticket.id, status)
-                        }
-                        disabled={isPending}
-                      >
-                        <SelectTrigger className="w-42.5">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {SUPPORT_TICKET_STATUSES.map((status) => (
-                            <SelectItem key={status} value={status}>
-                              {t(`support.statuses.${status}`)}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      {canEditStatus ? (
+                        <Select
+                          value={ticket.status}
+                          onValueChange={(status) =>
+                            handleStatusChange(ticket.id, status)
+                          }
+                          disabled={isPending}
+                        >
+                          <SelectTrigger className="w-42.5">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {SUPPORT_TICKET_STATUSES.map((status) => (
+                              <SelectItem key={status} value={status}>
+                                {t(`support.statuses.${status}`)}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      ) : null}
                     </div>
                   </TableCell>
                 </TableRow>
@@ -177,10 +192,10 @@ export default function SupportTable({ tickets: initialTickets }) {
             ) : (
               <TableRow>
                 <TableCell
-                  colSpan={8}
+                  colSpan={showReporterColumns ? 8 : 6}
                   className="text-center text-muted-foreground"
                 >
-                  {t("support.admin.noTickets")}
+                  {t(emptyTextKey)}
                 </TableCell>
               </TableRow>
             )}
@@ -224,10 +239,12 @@ export default function SupportTable({ tickets: initialTickets }) {
                 <strong>{t("support.fields.phone")}:</strong>{" "}
                 {detailTicket.phone}
               </div>
-              <div>
-                <strong>{t("support.admin.userId")}:</strong>{" "}
-                {detailTicket.userId || "-"}
-              </div>
+              {showReporterColumns ? (
+                <div>
+                  <strong>{t("support.admin.userId")}:</strong>{" "}
+                  {detailTicket.userId || "-"}
+                </div>
+              ) : null}
               <div>
                 <strong>{t("support.admin.createdAt")}:</strong>{" "}
                 {format(
