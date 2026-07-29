@@ -72,6 +72,9 @@ function UserTable({ users, session, messages }) {
     return messages?.statuses?.unverified ?? "Unverified";
   };
 
+  const getOrganization = (user) =>
+    user.defaultBillingAddress?.company || user.addresses?.[0]?.company || "-";
+
   return (
     <>
       <div className="w-full flex flex-row gap-6 justify-between">
@@ -108,6 +111,11 @@ function UserTable({ users, session, messages }) {
         <TableCaption>{messages?.tableCaption ?? "All Users"}</TableCaption>
         <TableHeader>
           <TableRow>
+            {/* <TableHead>
+              {messages?.table?.organization ??
+                messages?.organization ??
+                "Organisation"}
+            </TableHead> */}
             <TableHead>{messages?.table?.name ?? "Name"}</TableHead>
             <TableHead>{messages?.table?.email ?? "Email"}</TableHead>
             <TableHead>{messages?.table?.role ?? "Role"}</TableHead>
@@ -120,6 +128,9 @@ function UserTable({ users, session, messages }) {
         <TableBody>
           {filteredUsers.map((user) => (
             <TableRow key={user.id}>
+              {/* <TableCell className="font-medium">
+                {getOrganization(user)}
+              </TableCell> */}
               <TableCell className="font-medium">{user.name}</TableCell>
               <TableCell>{user.email}</TableCell>
               <TableCell>{getRoleBadge(user.role)}</TableCell>

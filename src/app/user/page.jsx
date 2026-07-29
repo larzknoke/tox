@@ -12,6 +12,8 @@ import { getMessages } from "@/lib/i18n";
 async function getUsers() {
   const users = await prisma.user.findMany({
     include: {
+      defaultBillingAddress: true,
+      addresses: true,
       sessions: {
         orderBy: {
           createdAt: "desc",

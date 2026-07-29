@@ -709,6 +709,7 @@
     "showingPendingOnly": "Showing Pending Only",
     "tableCaption": "All Users",
     "table": {
+      "organization": "Organization",
       "name": "Name",
       "email": "Email",
       "role": "Role",

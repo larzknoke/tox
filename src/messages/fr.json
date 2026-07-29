@@ -709,6 +709,7 @@
     "showingPendingOnly": "Affichage des comptes en attente",
     "tableCaption": "Tous les utilisateurs",
     "table": {
+      "organization": "Organisation",
       "name": "Nom",
       "email": "Adresse e-mail",
       "role": "Rôle",
