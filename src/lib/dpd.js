@@ -5,10 +5,35 @@ import { getOrderShipmentSnapshot } from "@/lib/shipping";
 
 const soap = soapLib.default ?? soapLib;
 
-const LOGIN_WSDL_URL =
-  "https://public-ws-stage.dpd.com/services/LoginService/V2_0/?wsdl";
-const SHIPMENT_WSDL_URL =
-  "https://public-ws-stage.dpd.com/services/ShipmentService/V4_5/?wsdl";
+function getDpdBaseUrl() {
+  if (process.env.DPD_BASE_URL?.trim()) {
+    return process.env.DPD_BASE_URL.trim().replace(/\/+$/, "");
+  }
+
+  const env = (
+    process.env.DPD_ENV ||
+    process.env.DPD_ENVIRONMENT ||
+    process.env.NODE_ENV ||
+    "development"
+  )
+    .toLowerCase()
+    .trim();
+
+  if (env === "production" || env === "prod" || env === "live") {
+    return "https://public-ws.dpd.com";
+  }
+
+  return "https://public-ws-stage.dpd.com";
+}
+
+function getLoginWsdlUrl() {
+  return `${getDpdBaseUrl()}/services/LoginService/V2_0/?wsdl`;
+}
+
+function getShipmentWsdlUrl() {
+  return `${getDpdBaseUrl()}/services/ShipmentService/V4_5/?wsdl`;
+}
+
 const AUTH_NAMESPACE = "http://dpd.com/common/service/types/Authentication/2.0";
 const DEFAULT_MESSAGE_LANGUAGE = "de_DE";
 const DPD_TOKEN_CACHE_PREFIX = "dpd-auth-token";
@@ -23,7 +48,8 @@ if (!globalForDpd.__dpdTokenCache) {
 }
 
 function getDpdCacheKey(delisId) {
-  return `${DPD_TOKEN_CACHE_PREFIX}:${delisId}`;
+  const envKey = getDpdBaseUrl().includes("public-ws-stage") ? "stage" : "live";
+  return `${DPD_TOKEN_CACHE_PREFIX}:${envKey}:${delisId}`;
 }
 
 function getMemoryCache() {
@@ -360,7 +386,7 @@ export async function getDpdAuthToken(
   options = {},
 ) {
   const forceRefresh = Boolean(options.forceRefresh);
-  const client = await soap.createClientAsync(LOGIN_WSDL_URL);
+  const client = await soap.createClientAsync(getLoginWsdlUrl());
   const delisId = getEnvValue("DELIID");
   const cache = getMemoryCache();
 
@@ -424,7 +450,7 @@ export async function createDpdLabel({
 }) {
   const delisId = getEnvValue("DELIID");
   const doStoreOrder = async (authToken) => {
-    const client = await soap.createClientAsync(SHIPMENT_WSDL_URL);
+    const client = await soap.createClientAsync(getShipmentWsdlUrl());
 
     client.addSoapHeader(
       {
