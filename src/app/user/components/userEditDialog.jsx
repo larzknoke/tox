@@ -32,13 +32,22 @@ import { useTransition } from "react";
 import { updateUserAction } from "@/app/user/actions/update-user";
 import { setUserRoleAction } from "@/app/user/actions/set-user-role";
 import { toast } from "sonner";
+import { t } from "@/lib/i18n";
 
-export default function UserEditDialog({ open, onClose, user }) {
+export default function UserEditDialog({ open, onClose, user, messages }) {
   const [isPending, startTransition] = useTransition();
 
   const formSchema = z.object({
-    name: z.string().min(1, { message: "Please enter a name" }),
-    email: z.string().email({ message: "Invalid email address" }),
+    name: z
+      .string()
+      .min(1, {
+        message: messages?.validation?.nameRequired ?? "Please enter a name",
+      }),
+    email: z
+      .string()
+      .email({
+        message: messages?.validation?.emailInvalid ?? "Invalid email address",
+      }),
     role: z.string().optional(),
     approved: z.boolean().default(false),
     banned: z.boolean().default(false),
@@ -94,10 +103,14 @@ export default function UserEditDialog({ open, onClose, user }) {
         if (data.banReason) formData.append("banReason", data.banReason);
 
         await updateUserAction(formData);
-        toast.success("User updated successfully");
+        toast.success(messages?.toastSuccess ?? "User updated successfully");
         onClose();
       } catch (error) {
-        toast.error("Error updating user: " + error.message);
+        toast.error(
+          t(messages?.toastFailed ?? "Error updating user: {error}", {
+            error: error.message,
+          }),
+        );
       }
     });
   }
@@ -119,7 +132,7 @@ export default function UserEditDialog({ open, onClose, user }) {
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit User</DialogTitle>
+          <DialogTitle>{messages?.title ?? "Edit User"}</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form
@@ -133,7 +146,9 @@ export default function UserEditDialog({ open, onClose, user }) {
                 name="name"
                 render={({ field }) => (
                   <FormItem className="col-span-12 col-start-auto flex self-end flex-col gap-2 space-y-0 items-start">
-                    <FormLabel className="flex shrink-0">Name</FormLabel>
+                    <FormLabel className="flex shrink-0">
+                      {messages?.name ?? "Name"}
+                    </FormLabel>
                     <div className="w-full">
                       <FormControl>
                         <div className="relative w-full">
@@ -151,7 +166,9 @@ export default function UserEditDialog({ open, onClose, user }) {
                 name="email"
                 render={({ field }) => (
                   <FormItem className="col-span-12 col-start-auto flex self-end flex-col gap-2 space-y-0 items-start">
-                    <FormLabel className="flex shrink-0">E-Mail</FormLabel>
+                    <FormLabel className="flex shrink-0">
+                      {messages?.email ?? "E-Mail"}
+                    </FormLabel>
                     <div className="w-full">
                       <FormControl>
                         <div className="relative w-full">
@@ -169,7 +186,9 @@ export default function UserEditDialog({ open, onClose, user }) {
                 name="role"
                 render={({ field }) => (
                   <FormItem className="col-span-12 col-start-auto flex self-end flex-col gap-2 space-y-0 items-start">
-                    <FormLabel className="flex shrink-0">Role</FormLabel>
+                    <FormLabel className="flex shrink-0">
+                      {messages?.role ?? "Role"}
+                    </FormLabel>
                     <div className="w-full">
                       <FormControl>
                         <Select
@@ -177,11 +196,19 @@ export default function UserEditDialog({ open, onClose, user }) {
                           value={field.value}
                         >
                           <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Select role..." />
+                            <SelectValue
+                              placeholder={
+                                messages?.rolePlaceholder ?? "Select role..."
+                              }
+                            />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="CUSTOMER">Customer</SelectItem>
-                            <SelectItem value="ADMIN">Admin</SelectItem>
+                            <SelectItem value="CUSTOMER">
+                              {messages?.customer ?? "Customer"}
+                            </SelectItem>
+                            <SelectItem value="ADMIN">
+                              {messages?.admin ?? "Admin"}
+                            </SelectItem>
                           </SelectContent>
                         </Select>
                       </FormControl>
@@ -205,7 +232,7 @@ export default function UserEditDialog({ open, onClose, user }) {
                       />
                     </FormControl>
                     <FormLabel className="flex shrink-0">
-                      Account approved
+                      {messages?.approved ?? "Account approved"}
                     </FormLabel>
                   </FormItem>
                 )}
@@ -224,7 +251,9 @@ export default function UserEditDialog({ open, onClose, user }) {
                         className="h-4 w-4"
                       />
                     </FormControl>
-                    <FormLabel className="flex shrink-0">Ban User</FormLabel>
+                    <FormLabel className="flex shrink-0">
+                      {messages?.banned ?? "Ban User"}
+                    </FormLabel>
                   </FormItem>
                 )}
               />
@@ -236,7 +265,7 @@ export default function UserEditDialog({ open, onClose, user }) {
                   render={({ field }) => (
                     <FormItem className="col-span-12 col-start-auto flex self-end flex-col gap-2 space-y-0 items-start">
                       <FormLabel className="flex shrink-0">
-                        Ban Reason
+                        {messages?.banReason ?? "Ban Reason"}
                       </FormLabel>
                       <div className="w-full">
                         <FormControl>
@@ -244,7 +273,7 @@ export default function UserEditDialog({ open, onClose, user }) {
                             <Input
                               type="text"
                               id="banReason"
-                              placeholder="Optional"
+                              placeholder={messages?.optional ?? "Optional"}
                               {...field}
                             />
                           </div>
@@ -260,7 +289,7 @@ export default function UserEditDialog({ open, onClose, user }) {
         </Form>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            {messages?.cancel ?? "Cancel"}
           </Button>
           <Button
             variant="success"
@@ -269,7 +298,9 @@ export default function UserEditDialog({ open, onClose, user }) {
             }}
             disabled={isPending}
           >
-            {isPending ? "Saving..." : "Save"}
+            {isPending
+              ? (messages?.saving ?? "Saving...")
+              : (messages?.save ?? "Save")}
           </Button>
         </DialogFooter>
       </DialogContent>

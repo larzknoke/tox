@@ -700,6 +700,68 @@
       "createProduct": "Create Product"
     }
   },
+  "adminUsers": {
+    "pageTitle": "User Management",
+    "searchPlaceholder": "Search by name or email...",
+    "searchButton": "Search",
+    "resetButton": "Reset",
+    "pendingOnly": "Pending Only",
+    "showingPendingOnly": "Showing Pending Only",
+    "tableCaption": "All Users",
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "created": "Created",
+      "lastLogin": "Last Login"
+    },
+    "roles": {
+      "customer": "Customer",
+      "admin": "Admin"
+    },
+    "statuses": {
+      "active": "Active",
+      "pendingApproval": "Pending Approval",
+      "banned": "Banned",
+      "unverified": "Unverified"
+    },
+    "dropdown": {
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "editDialog": {
+      "title": "Edit User",
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Role",
+      "rolePlaceholder": "Select role...",
+      "customer": "Customer",
+      "admin": "Admin",
+      "approved": "Account approved",
+      "banned": "Ban User",
+      "banReason": "Ban Reason",
+      "optional": "Optional",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving...",
+      "validation": {
+        "nameRequired": "Please enter a name",
+        "emailInvalid": "Invalid email address"
+      },
+      "toastSuccess": "User updated successfully",
+      "toastFailed": "Error updating user: {error}"
+    },
+    "deleteDialog": {
+      "title": "Confirm Deletion",
+      "description": "Are you sure you want to delete user {name} ({email})?",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "deletedSuccess": "User {name} deleted",
+      "deleteFailed": "Error deleting user: {error}"
+    }
+  },
   "cookieBanner": {
     "title": "Cookies & Privacy",
     "description": "We use essential cookies to provide and secure this service. You can access login, registration, shop and checkout only after accepting our privacy policy.",

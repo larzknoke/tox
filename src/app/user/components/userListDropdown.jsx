@@ -10,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-function UserListDropdown({ onDeleteClick, onEditClick }) {
+function UserListDropdown({ onDeleteClick, onEditClick, messages }) {
   return (
     <>
       <DropdownMenu>
@@ -22,13 +22,13 @@ function UserListDropdown({ onDeleteClick, onEditClick }) {
         <DropdownMenuContent className="w-40" align="end">
           <DropdownMenuGroup>
             <DropdownMenuItem onClick={() => onEditClick()}>
-              Edit
+              {messages?.edit ?? "Edit"}
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => onDeleteClick(true)}
               variant="destructive"
             >
-              Delete
+              {messages?.delete ?? "Delete"}
             </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>

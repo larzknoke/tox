@@ -11,8 +11,9 @@ import { Button } from "@/components/ui/button";
 import { useTransition } from "react";
 import { toast } from "sonner";
 import { deleteUserAction } from "@/app/user/actions/delete-user";
+import { t } from "@/lib/i18n";
 
-export default function UserDeleteDialog({ open, onClose, user }) {
+export default function UserDeleteDialog({ open, onClose, user, messages }) {
   const [isPending, startTransition] = useTransition();
 
   if (!user) return null;
@@ -21,10 +22,18 @@ export default function UserDeleteDialog({ open, onClose, user }) {
     startTransition(async () => {
       try {
         await deleteUserAction(user.id);
-        toast.success(`User ${user.name} deleted`);
+        toast.success(
+          t(messages?.deletedSuccess ?? "User {name} deleted", {
+            name: user.name,
+          }),
+        );
         onClose();
       } catch (err) {
-        toast.error(err.message || "Error deleting user");
+        toast.error(
+          t(messages?.deleteFailed ?? "Error deleting user: {error}", {
+            error: err.message || "Unknown error",
+          }),
+        );
       }
     });
   }
@@ -33,18 +42,26 @@ export default function UserDeleteDialog({ open, onClose, user }) {
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Confirm Deletion</DialogTitle>
+          <DialogTitle>{messages?.title ?? "Confirm Deletion"}</DialogTitle>
         </DialogHeader>
         <p>
-          Are you sure you want to delete user <strong>{user.name}</strong> (
-          {user.email})?
+          {t(
+            messages?.description ??
+              "Are you sure you want to delete user {name} ({email})?",
+            {
+              name: user.name,
+              email: user.email,
+            },
+          )}
         </p>
         <DialogFooter className="mt-4 flex justify-end gap-2">
           <Button variant="outline" onClick={onClose}>
-            Cancel
+            {messages?.cancel ?? "Cancel"}
           </Button>
           <Button variant="destructive" onClick={onDelete} disabled={isPending}>
-            {isPending ? "Deleting..." : "Delete"}
+            {isPending
+              ? (messages?.deleting ?? "Deleting...")
+              : (messages?.delete ?? "Delete")}
           </Button>
         </DialogFooter>
       </DialogContent>

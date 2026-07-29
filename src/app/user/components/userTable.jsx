@@ -23,7 +23,7 @@ import UserListDropdown from "./userListDropdown";
 import UserDeleteDialog from "./userDeleteDialog";
 import UserEditDialog from "./userEditDialog";
 
-function UserTable({ users, session }) {
+function UserTable({ users, session, messages }) {
   const router = useRouter();
   const [deleteDialogState, setDeleteDialogState] = useState({
     open: false,
@@ -58,17 +58,18 @@ function UserTable({ users, session }) {
   const getRoleBadge = (role) => {
     if (!role) return "-";
     const roleMap = {
-      CUSTOMER: "Customer",
-      ADMIN: "Admin",
+      CUSTOMER: messages?.roles?.customer ?? "Customer",
+      ADMIN: messages?.roles?.admin ?? "Admin",
     };
     return roleMap[role] || role;
   };
 
   const getStatusBadge = (user) => {
-    if (!user.approved) return "Pending Approval";
-    if (user.banned) return "Banned";
-    if (user.emailVerified) return "Active";
-    return "Unverified";
+    if (!user.approved)
+      return messages?.statuses?.pendingApproval ?? "Pending Approval";
+    if (user.banned) return messages?.statuses?.banned ?? "Banned";
+    if (user.emailVerified) return messages?.statuses?.active ?? "Active";
+    return messages?.statuses?.unverified ?? "Unverified";
   };
 
   return (
@@ -76,7 +77,9 @@ function UserTable({ users, session }) {
       <div className="w-full flex flex-row gap-6 justify-between">
         <InputGroup className="max-w-sm">
           <InputGroupInput
-            placeholder="Search by name or email..."
+            placeholder={
+              messages?.searchPlaceholder ?? "Search by name or email..."
+            }
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -85,7 +88,9 @@ function UserTable({ users, session }) {
               variant="secondary"
               onClick={() => setSearchTerm("")}
             >
-              {searchTerm ? "Reset" : "Search"}
+              {searchTerm
+                ? (messages?.resetButton ?? "Reset")
+                : (messages?.searchButton ?? "Search")}
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
@@ -94,19 +99,21 @@ function UserTable({ users, session }) {
           variant={pendingOnly ? "default" : "outline"}
           onClick={() => setPendingOnly((value) => !value)}
         >
-          {pendingOnly ? "Showing Pending Only" : "Pending Only"}
+          {pendingOnly
+            ? (messages?.showingPendingOnly ?? "Showing Pending Only")
+            : (messages?.pendingOnly ?? "Pending Only")}
         </Button>
       </div>
       <Table>
-        <TableCaption>All Users</TableCaption>
+        <TableCaption>{messages?.tableCaption ?? "All Users"}</TableCaption>
         <TableHeader>
           <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Email</TableHead>
-            <TableHead>Role</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead>Created</TableHead>
-            <TableHead>Last Login</TableHead>
+            <TableHead>{messages?.table?.name ?? "Name"}</TableHead>
+            <TableHead>{messages?.table?.email ?? "Email"}</TableHead>
+            <TableHead>{messages?.table?.role ?? "Role"}</TableHead>
+            <TableHead>{messages?.table?.status ?? "Status"}</TableHead>
+            <TableHead>{messages?.table?.created ?? "Created"}</TableHead>
+            <TableHead>{messages?.table?.lastLogin ?? "Last Login"}</TableHead>
             <TableHead className="text-right"></TableHead>
           </TableRow>
         </TableHeader>
@@ -125,6 +132,7 @@ function UserTable({ users, session }) {
               </TableCell>
               <TableCell className="text-right">
                 <UserListDropdown
+                  messages={messages?.dropdown}
                   onDeleteClick={() => openDeleteDialog(user)}
                   onEditClick={() => openEditDialog(user)}
                 />
@@ -136,6 +144,7 @@ function UserTable({ users, session }) {
       <UserDeleteDialog
         open={deleteDialogState.open}
         user={deleteDialogState.user}
+        messages={messages?.deleteDialog}
         onClose={() => {
           setDeleteDialogState({ open: false, user: null });
           router.refresh();
@@ -144,6 +153,7 @@ function UserTable({ users, session }) {
       <UserEditDialog
         open={editDialogState.open}
         user={editDialogState.user}
+        messages={messages?.editDialog}
         onClose={() => {
           setEditDialogState({ open: false, user: null });
           router.refresh();

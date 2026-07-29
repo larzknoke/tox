@@ -6,6 +6,8 @@ import { requireSession } from "@/lib/auth-helper";
 import { hasRole } from "@/lib/roles";
 import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
+import { getLocale } from "@/lib/i18n-server";
+import { getMessages } from "@/lib/i18n";
 
 async function getUsers() {
   const users = await prisma.user.findMany({
@@ -33,13 +35,19 @@ async function UserManagement() {
     redirect("/");
   }
 
+  const locale = await getLocale();
+  const messages = getMessages(locale);
   const users = await getUsers();
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="User Management" />
+      <PageHeader title={messages.adminUsers?.pageTitle ?? "User Management"} />
       <Suspense fallback={<Skeleton />}>
-        <UserTable users={users} session={session} />
+        <UserTable
+          users={users}
+          session={session}
+          messages={messages.adminUsers}
+        />
       </Suspense>
     </div>
   );

@@ -700,6 +700,68 @@
       "createProduct": "Créer le produit"
     }
   },
+  "adminUsers": {
+    "pageTitle": "Gestion des utilisateurs",
+    "searchPlaceholder": "Rechercher par nom ou adresse e-mail...",
+    "searchButton": "Rechercher",
+    "resetButton": "Réinitialiser",
+    "pendingOnly": "En attente",
+    "showingPendingOnly": "Affichage des comptes en attente",
+    "tableCaption": "Tous les utilisateurs",
+    "table": {
+      "name": "Nom",
+      "email": "Adresse e-mail",
+      "role": "Rôle",
+      "status": "Statut",
+      "created": "Créé le",
+      "lastLogin": "Dernière connexion"
+    },
+    "roles": {
+      "customer": "Client",
+      "admin": "Administrateur"
+    },
+    "statuses": {
+      "active": "Actif",
+      "pendingApproval": "En attente de validation",
+      "banned": "Bloqué",
+      "unverified": "Non vérifié"
+    },
+    "dropdown": {
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    },
+    "editDialog": {
+      "title": "Modifier l'utilisateur",
+      "name": "Nom",
+      "email": "Adresse e-mail",
+      "role": "Rôle",
+      "rolePlaceholder": "Choisir un rôle...",
+      "customer": "Client",
+      "admin": "Administrateur",
+      "approved": "Compte approuvé",
+      "banned": "Bloquer l'utilisateur",
+      "banReason": "Motif du blocage",
+      "optional": "Optionnel",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement...",
+      "validation": {
+        "nameRequired": "Veuillez saisir un nom",
+        "emailInvalid": "Adresse e-mail invalide"
+      },
+      "toastSuccess": "Utilisateur mis à jour avec succès",
+      "toastFailed": "Erreur lors de la mise à jour de l'utilisateur : {error}"
+    },
+    "deleteDialog": {
+      "title": "Confirmer la suppression",
+      "description": "Voulez-vous vraiment supprimer l'utilisateur {name} ({email}) ?",
+      "cancel": "Annuler",
+      "delete": "Supprimer",
+      "deleting": "Suppression...",
+      "deletedSuccess": "Utilisateur {name} supprimé",
+      "deleteFailed": "Erreur lors de la suppression de l'utilisateur : {error}"
+    }
+  },
   "cookieBanner": {
     "title": "Cookies & Confidentialité",
     "description": "Nous utilisons des cookies essentiels pour fournir et sécuriser ce service. L'accès à la connexion, l'inscription, la boutique et le paiement est possible uniquement après acceptation de notre politique de confidentialité.",
