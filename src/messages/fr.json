@@ -293,7 +293,7 @@
     "orderSummary": "Récapitulatif",
     "subtotal": "Sous-total (HT)",
     "totalTickets": "Total billets",
-    "proceedToCheckout": "Passer au paiement",
+    "proceedToCheckout": "Commander",
     "clearCart": "Vider le panier"
   },
   "checkout": {
@@ -339,7 +339,7 @@
     "quoteRequiredInfo": "Pour les quantités supérieures à 50 000 billets, la livraison est calculée sur devis.",
     "quoteRequiredError": "La livraison pour cette quantité est sur devis. Veuillez contacter le support.",
     "backToCart": "Retour au panier",
-    "placeOrder": "Passer la commande",
+    "placeOrder": "Valider",
     "placingOrder": "Commande en cours...",
     "orderPlaced": "Commande passée avec succès !",
     "orderFailed": "Échec de la commande"
@@ -700,13 +700,16 @@
       "createProduct": "Créer le produit"
     }
   },
+  "adminOrders": {
+    "pageTitle": "Gestion des commandes"
+  },
   "adminUsers": {
     "pageTitle": "Gestion des utilisateurs",
     "searchPlaceholder": "Rechercher par nom ou adresse e-mail...",
     "searchButton": "Rechercher",
     "resetButton": "Réinitialiser",
     "pendingOnly": "En attente",
-    "showingPendingOnly": "Affichage des comptes en attente",
+    "showingPendingOnly": "Afficher en attente uniquement",
     "tableCaption": "Tous les utilisateurs",
     "table": {
       "organization": "Organisation",
@@ -719,7 +722,7 @@
     },
     "roles": {
       "customer": "Client",
-      "admin": "Administrateur"
+      "admin": "Admin"
     },
     "statuses": {
       "active": "Actif",
@@ -738,7 +741,7 @@
       "role": "Rôle",
       "rolePlaceholder": "Choisir un rôle...",
       "customer": "Client",
-      "admin": "Administrateur",
+      "admin": "Admin",
       "approved": "Compte approuvé",
       "banned": "Bloquer l'utilisateur",
       "banReason": "Motif du blocage",

@@ -5,6 +5,8 @@ import { hasRole } from "@/lib/roles";
 import prisma from "@/lib/prisma";
 import { PageHeader } from "@/components/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getLocale } from "@/lib/i18n-server";
+import { getMessages } from "@/lib/i18n";
 import OrderTable from "./components/OrderTable";
 
 async function getOrders() {
@@ -23,6 +25,9 @@ async function getOrders() {
 async function OrdersContent() {
   const session = await requireSession();
   if (!hasRole(session, "ADMIN")) redirect("/");
+
+  const locale = await getLocale();
+  const messages = getMessages(locale);
 
   const raw = await getOrders();
   const orders = raw.map((order) => ({
@@ -73,7 +78,9 @@ async function OrdersContent() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Order Management" />
+      <PageHeader
+        title={messages.adminOrders?.pageTitle ?? "Order Management"}
+      />
       <Suspense fallback={<Skeleton className="h-64 w-full" />}>
         <OrderTable orders={orders} />
       </Suspense>

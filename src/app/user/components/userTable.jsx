@@ -13,6 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   InputGroup,
   InputGroupAddon,
@@ -65,11 +66,31 @@ function UserTable({ users, session, messages }) {
   };
 
   const getStatusBadge = (user) => {
-    if (!user.approved)
-      return messages?.statuses?.pendingApproval ?? "Pending Approval";
-    if (user.banned) return messages?.statuses?.banned ?? "Banned";
-    if (user.emailVerified) return messages?.statuses?.active ?? "Active";
-    return messages?.statuses?.unverified ?? "Unverified";
+    if (!user.approved) {
+      return {
+        label: messages?.statuses?.pendingApproval ?? "Pending Approval",
+        className: "bg-amber-100 text-amber-800 hover:bg-amber-100",
+      };
+    }
+
+    if (user.banned) {
+      return {
+        label: messages?.statuses?.banned ?? "Banned",
+        className: "bg-red-100 text-red-800 hover:bg-red-100",
+      };
+    }
+
+    if (user.emailVerified) {
+      return {
+        label: messages?.statuses?.active ?? "Active",
+        className: "bg-emerald-100 text-emerald-800 hover:bg-emerald-100",
+      };
+    }
+
+    return {
+      label: messages?.statuses?.unverified ?? "Unverified",
+      className: "bg-slate-100 text-slate-700 hover:bg-slate-100",
+    };
   };
 
   const getOrganization = (user) =>
@@ -134,7 +155,14 @@ function UserTable({ users, session, messages }) {
               <TableCell className="font-medium">{user.name}</TableCell>
               <TableCell>{user.email}</TableCell>
               <TableCell>{getRoleBadge(user.role)}</TableCell>
-              <TableCell>{getStatusBadge(user)}</TableCell>
+              <TableCell>
+                <Badge
+                  variant="secondary"
+                  className={getStatusBadge(user).className}
+                >
+                  {getStatusBadge(user).label}
+                </Badge>
+              </TableCell>
               <TableCell>{formatDate(user.createdAt)}</TableCell>
               <TableCell>
                 {user.sessions?.[0]

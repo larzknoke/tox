@@ -700,6 +700,9 @@
       "createProduct": "Create Product"
     }
   },
+  "adminOrders": {
+    "pageTitle": "Order Management"
+  },
   "adminUsers": {
     "pageTitle": "User Management",
     "searchPlaceholder": "Search by name or email...",
