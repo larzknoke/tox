@@ -6,6 +6,7 @@ import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { sendUserApprovedNotification } from "@/lib/send-user-approved-email";
+import { getLocale } from "@/lib/i18n-server";
 
 const schema = z.object({
   id: z.string(),
@@ -86,7 +87,8 @@ export async function updateUserAction(formData) {
 
   if (isTransitioningToApproved) {
     try {
-      await sendUserApprovedNotification(updatedUser);
+      const locale = await getLocale();
+      await sendUserApprovedNotification(updatedUser, locale);
     } catch (error) {
       console.error("Failed to send approval email:", error);
     }

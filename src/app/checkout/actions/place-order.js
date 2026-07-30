@@ -5,6 +5,8 @@ import { headers } from "next/headers";
 import prisma from "@/lib/prisma";
 import { sendEmail } from "@/lib/email";
 import { orderCreatedEmail } from "@/email/orderCreatedEmail";
+import { getMessages } from "@/lib/i18n";
+import { getLocale } from "@/lib/i18n-server";
 import {
   getShippingByTicketCount,
   getShipmentSnapshotByTicketCount,
@@ -41,6 +43,9 @@ export async function placeOrderAction({
   }
 
   try {
+    const locale = await getLocale();
+    const messages = getMessages(locale);
+
     const selectedAddresses = await prisma.userAddress.findMany({
       where: {
         userId: session.user.id,
@@ -202,7 +207,11 @@ export async function placeOrderAction({
 
     // Send confirmation email to customer
     try {
-      const emailContent = orderCreatedEmail(order);
+      const emailContent = orderCreatedEmail(
+        order,
+        locale,
+        messages?.email?.orderCreated,
+      );
       await sendEmail({
         to: session.user.email,
         bcc: process.env.ADMIN_EMAIL,
@@ -218,7 +227,11 @@ export async function placeOrderAction({
 
     // Send info email to francebillet@haubold.com
     try {
-      const emailContent = orderCreatedEmail(order);
+      const emailContent = orderCreatedEmail(
+        order,
+        locale,
+        messages?.email?.orderCreated,
+      );
       await sendEmail({
         to: "francebillet@haubold.com",
         subject: emailContent.subject,

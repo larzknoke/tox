@@ -21,7 +21,7 @@ import { useLocale } from "@/lib/locale-context";
 
 export default function SignInPage() {
   const router = useRouter();
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -55,7 +55,7 @@ export default function SignInPage() {
             const code = ctx?.error?.code;
             if (code === "EMAIL_NOT_VERIFIED") {
               setLoading(false);
-              router.push("/auth/verify-email-pending");
+              router.push(`/auth/verify-email-pending?locale=${locale}`);
               return;
             }
             if (code === "INVALID_EMAIL_OR_PASSWORD") {

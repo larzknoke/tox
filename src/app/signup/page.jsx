@@ -180,7 +180,7 @@ function AddressFields({
 }
 
 export default function SignUpPage() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
     name: "",
@@ -315,7 +315,7 @@ export default function SignUpPage() {
         email: formData.email,
         password: formData.password,
         name: formData.name,
-        callbackURL: "/auth/verify-email-pending?approval=pending",
+        callbackURL: `/auth/verify-email-pending?approval=pending&locale=${locale}`,
       });
 
       if (response?.error) {

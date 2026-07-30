@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,12 +15,32 @@ import {
 import { Mail, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useLocale } from "@/lib/locale-context";
+import { SUPPORTED_LOCALES } from "@/lib/i18n";
 
 export default function VerifyEmailPendingPage() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const router = useRouter();
   const [userEmail, setUserEmail] = useState("");
   const searchParams = useSearchParams();
   const approvalPending = searchParams.get("approval") === "pending";
+  const localeFromLink = searchParams.get("locale");
+
+  useEffect(() => {
+    const applyLocaleFromLink = async () => {
+      if (!SUPPORTED_LOCALES.includes(localeFromLink)) return;
+      if (localeFromLink === locale) return;
+
+      await fetch("/api/locale", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ locale: localeFromLink }),
+      });
+
+      router.refresh();
+    };
+
+    applyLocaleFromLink();
+  }, [localeFromLink, locale, router]);
 
   useEffect(() => {
     const getSession = async () => {

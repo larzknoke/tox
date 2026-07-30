@@ -1,5 +1,6 @@
 import { sendEmail } from "./email.js";
 import { newUserSignupEmail } from "../email/newUserSignupEmail.js";
+import { getMessages } from "@/lib/i18n";
 
 function parseAdminEmailsFromEnv(rawValue) {
   if (!rawValue || !rawValue.trim()) {
@@ -27,7 +28,7 @@ function parseAdminEmailsFromEnv(rawValue) {
  * Send notification email to admin about a new user signup
  * @param {Object} user - The newly registered user object
  */
-export async function sendAdminNewUserNotification(user) {
+export async function sendAdminNewUserNotification(user, locale = "en") {
   try {
     const developmentAdminEmails = parseAdminEmailsFromEnv(
       process.env.NEW_USER_REGISTRATION_EMAIL,
@@ -40,7 +41,12 @@ export async function sendAdminNewUserNotification(user) {
       return;
     }
 
-    const emailContent = newUserSignupEmail(user);
+    const messages = getMessages(locale);
+    const emailContent = newUserSignupEmail(
+      user,
+      locale,
+      messages?.email?.newUserSignup,
+    );
 
     await sendEmail({
       to: developmentAdminEmails,

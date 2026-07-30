@@ -4,6 +4,8 @@ import { PrismaClient } from "../../generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { admin } from "better-auth/plugins";
 import { sendEmail } from "./email.js";
+import { getMessages } from "@/lib/i18n";
+import { resolveLocaleFromRequest } from "@/lib/i18n-server";
 import {
   emailVerificationTemplate,
   passwordResetTemplate,
@@ -20,10 +22,20 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     sendResetPassword: async ({ user, url, token }, request) => {
+      const locale = resolveLocaleFromRequest(request);
+      const messages = getMessages(locale);
+      const mail = passwordResetTemplate(
+        user,
+        url,
+        locale,
+        messages?.email?.auth,
+      );
+
       const promise = sendEmail({
         to: user.email,
-        subject: "Reset Password",
-        html: passwordResetTemplate(user, url),
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
       });
 
       // Prevents timing attacks
@@ -38,10 +50,20 @@ export const auth = betterAuth({
   emailVerification: {
     autoSignInAfterVerification: false,
     sendVerificationEmail: async ({ user, url }, request) => {
+      const locale = resolveLocaleFromRequest(request);
+      const messages = getMessages(locale);
+      const mail = emailVerificationTemplate(
+        user,
+        url,
+        locale,
+        messages?.email?.auth,
+      );
+
       const promise = sendEmail({
         to: user.email,
-        subject: "Verify your email address",
-        html: emailVerificationTemplate(user, url),
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
       });
 
       // Prevents timing attacks

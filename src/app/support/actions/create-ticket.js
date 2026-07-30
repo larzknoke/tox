@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import prisma from "@/lib/prisma";
 import { sendEmail } from "@/lib/email";
+import { getMessages } from "@/lib/i18n";
 import {
   supportTicketAdminEmail,
   supportTicketUserConfirmationEmail,
@@ -47,8 +48,16 @@ export async function createSupportTicketAction(payload) {
       },
     });
 
-    const adminPayload = supportTicketAdminEmail(ticket);
-    const userPayload = supportTicketUserConfirmationEmail(ticket, locale);
+    const messages = getMessages(locale);
+    const supportTypes = messages?.support?.types ?? {};
+    const adminPayload = supportTicketAdminEmail(ticket, locale, {
+      ...(messages?.email?.support ?? {}),
+      typeLabels: supportTypes,
+    });
+    const userPayload = supportTicketUserConfirmationEmail(ticket, locale, {
+      ...(messages?.email?.support ?? {}),
+      typeLabels: supportTypes,
+    });
 
     const emailTasks = [];
 

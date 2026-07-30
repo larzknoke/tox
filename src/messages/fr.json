@@ -176,6 +176,159 @@
     }
   },
   "email": {
+    "auth": {
+      "verify": {
+        "subject": "Vérification de votre adresse e-mail",
+        "title": "Vérification e-mail",
+        "greeting": "Bonjour {name},",
+        "intro": "Merci pour votre inscription sur tox. Veuillez vérifier votre adresse e-mail pour activer votre compte.",
+        "button": "Vérifier l'e-mail",
+        "copyHint": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
+        "ignore": "Si vous n'êtes pas à l'origine de cette inscription, vous pouvez ignorer cet e-mail."
+      },
+      "reset": {
+        "subject": "Réinitialisation de votre mot de passe",
+        "title": "Réinitialiser le mot de passe",
+        "greeting": "Bonjour {name},",
+        "intro": "Vous avez demandé la réinitialisation de votre mot de passe. Cliquez sur le bouton ci-dessous pour définir un nouveau mot de passe.",
+        "button": "Réinitialiser le mot de passe",
+        "copyHint": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
+        "ignore": "Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail.",
+        "expires": "Ce lien expire après 15 minutes."
+      }
+    },
+    "userApproved": {
+      "subject": "Votre compte tox a été approuvé",
+      "title": "Compte approuvé",
+      "greeting": "Bonjour {name},",
+      "greetingFallbackName": "",
+      "intro": "Votre compte a été approuvé par un administrateur. Vous pouvez maintenant vous connecter à tox.",
+      "button": "Se connecter",
+      "footer": "Cet e-mail a été envoyé automatiquement par l'application tox."
+    },
+    "newUserSignup": {
+      "subject": "Nouvelle inscription utilisateur - {name}",
+      "title": "Nouvelle inscription utilisateur",
+      "banner": "Un nouvel utilisateur s'est inscrit sur tox.",
+      "sectionTitle": "Informations utilisateur",
+      "labels": {
+        "name": "Nom",
+        "email": "E-mail",
+        "registrationDate": "Date d'inscription",
+        "emailVerified": "E-mail vérifié"
+      },
+      "yes": "Oui",
+      "no": "Non",
+      "notAvailable": "N/A",
+      "pendingInfo": "Cet utilisateur est en attente de validation et ne peut pas encore se connecter. Merci de vérifier et d'approuver le compte dans la gestion des utilisateurs.",
+      "footer": "Cet e-mail a été envoyé automatiquement par l'application tox."
+    },
+    "orderCreated": {
+      "subject": "Confirmation de commande - {name} - {id} - TOX - France Billet",
+      "title": "Confirmation de commande #{id}",
+      "intro": "Merci pour votre commande. Voici les détails de votre commande :",
+      "sections": {
+        "orderInformation": "Informations de commande",
+        "billingAddress": "Adresse de facturation",
+        "deliveryAddress": "Adresse de livraison",
+        "orderItems": "Articles de commande ({count})"
+      },
+      "labels": {
+        "orderName": "Nom de commande",
+        "orderNumber": "Numéro de commande",
+        "orderedBy": "Commande par",
+        "email": "E-mail",
+        "orderedOn": "Date de commande",
+        "status": "Statut",
+        "vat": "Numéro d'identification fiscale",
+        "reference": "Référence",
+        "description": "Description",
+        "qtyPerPack": "Qt/Pack",
+        "packs": "Packs",
+        "pricePerPack": "Prix/Pack",
+        "total": "Total",
+        "subtotal": "Sous-total (HT)",
+        "shipping": "Livraison",
+        "parcel": "colis",
+        "parcelPlural": "colis",
+        "uponRequest": "Sur devis",
+        "grandTotal": "Total livraison incluse (HT)"
+      },
+      "footer": "Cet e-mail a été généré automatiquement par le système tox shop.",
+      "statusLabels": {
+        "IN_PROGRESS": "En cours",
+        "PENDING": "En attente",
+        "VALIDATED": "Validée",
+        "PROCESSING": "En traitement",
+        "SHIPPED": "Expédiée"
+      }
+    },
+    "support": {
+      "admin": {
+        "subject": "Nouveau ticket support #{id} - {subject}",
+        "title": "Nouveau ticket support #{id}",
+        "intro": "Un nouveau ticket support a été créé.",
+        "labels": {
+          "status": "Statut",
+          "createdAt": "Date de création",
+          "userId": "ID utilisateur",
+          "name": "Nom",
+          "email": "E-mail",
+          "phone": "Téléphone",
+          "type": "Type",
+          "subject": "Sujet",
+          "description": "Description"
+        }
+      },
+      "user": {
+        "subject": "Votre ticket support #{id} a bien été reçu",
+        "title": "Nous avons bien reçu votre demande",
+        "intro": "Votre ticket #{id} est en cours de traitement.",
+        "labels": {
+          "subject": "Sujet",
+          "type": "Type",
+          "date": "Date",
+          "status": "Statut"
+        },
+        "closing": "Notre équipe support reviendra vers vous dès que possible."
+      }
+    },
+    "billCreated": {
+      "subject": "Nouvelle facture créée - {trainer} - {quarter}",
+      "title": "Nouvelle facture créée #{id}",
+      "intro": "Une nouvelle facture a été créée dans le système. Voici les détails :",
+      "sections": {
+        "billInfo": "Informations de facture",
+        "trainingSummary": "Résumé des entraînements",
+        "totalCost": "Coût total",
+        "eventDetails": "Détails des séances ({count})"
+      },
+      "labels": {
+        "trainer": "Entraîneur",
+        "club": "Club",
+        "license": "Licence",
+        "team": "Équipe",
+        "period": "Période",
+        "createdBy": "Créé par",
+        "createdAt": "Créé le",
+        "iban": "IBAN",
+        "hourlyRate": "Taux horaire",
+        "status": "Statut",
+        "location": "Lieu",
+        "count": "Nombre",
+        "hours": "Heures",
+        "cost": "Coût",
+        "date": "Date",
+        "time": "Heure"
+      },
+      "statuses": {
+        "unpaid": "Non payé",
+        "paid": "Payé",
+        "submitted": "Soumis"
+      },
+      "footer": "Cet e-mail a été généré automatiquement par le système de facturation tox.",
+      "company": "HSG Solling"
+    },
     "orderShipped": {
       "subject": "Votre commande a été expédiée",
       "title": "Commande expédiée",
@@ -183,6 +336,7 @@
       "intro": "Votre commande a été expédiée. Vous trouverez ci-dessous les informations principales.",
       "orderName": "Nom de commande",
       "orderNumber": "Numéro de commande",
+      "reference": "Référence",
       "customer": "Client",
       "email": "E-Mail",
       "shippedDate": "Date d'expédition",

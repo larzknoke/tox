@@ -2,24 +2,25 @@ function getEmailMessages(locale = "en", messages = {}) {
   const defaults =
     locale === "fr"
       ? {
-          subject: "Votre commande a ete expediee",
-          title: "Commande expediee",
+          subject: "Votre commande a été expédiée",
+          title: "Commande expédiée",
           greeting: "Bonjour",
           intro:
-            "Votre commande a ete expediee. Vous trouverez ci-dessous les informations principales.",
+            "Votre commande a été expédiée. Vous trouverez ci-dessous les informations principales.",
           orderName: "Nom de commande",
-          orderNumber: "Numero de commande",
+          orderNumber: "Numéro de commande",
           items: "Articles",
+          reference: "Référence",
           product: "Produit",
           packs: "Packs",
           ticketsPerPack: "billets/pack",
           ticketsTotal: "billets au total",
           customer: "Client",
           email: "E-Mail",
-          shippedDate: "Date d'expedition",
+          shippedDate: "Date d'expédition",
           status: "Statut",
           closing:
-            "Cette notification a ete generee automatiquement par le systeme tox shop.",
+            "Cette notification a été générée automatiquement par le système tox shop.",
         }
       : {
           subject: "Your order has been shipped",
@@ -30,6 +31,7 @@ function getEmailMessages(locale = "en", messages = {}) {
           orderName: "Order name",
           orderNumber: "Order number",
           items: "Items",
+          reference: "Reference",
           product: "Product",
           packs: "Packs",
           ticketsPerPack: "tickets/pack",
@@ -135,7 +137,7 @@ export function orderShippedEmail(order, locale = "en", messages = {}) {
             <table style="width: 100%; border-collapse: collapse; border: 1px solid #e5e7eb; font-size: 14px;">
               <thead>
                 <tr style="background-color: #f3f4f6;">
-                  <th style="padding: 8px 10px; text-align: left; border-bottom: 2px solid #d1d5db;">Reference</th>
+                  <th style="padding: 8px 10px; text-align: left; border-bottom: 2px solid #d1d5db;">${m.reference}</th>
                   <th style="padding: 8px 10px; text-align: left; border-bottom: 2px solid #d1d5db;">${m.product}</th>
                   <th style="padding: 8px 10px; text-align: right; border-bottom: 2px solid #d1d5db;">${m.packs}</th>
                   <th style="padding: 8px 10px; text-align: right; border-bottom: 2px solid #d1d5db;">${m.ticketsPerPack}</th>
