@@ -42,4 +42,8 @@ next-env.d.ts
 
 /generated/prisma
 
+# Private, local support-ticket uploads
+/storage/
+
 .vscode
+/uploads/

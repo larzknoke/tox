@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
-import { MessageCircleQuestionMark } from "lucide-react";
+import { MessageCircleQuestionMark, Paperclip, X } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { useLocale } from "@/lib/locale-context";
@@ -37,14 +37,30 @@ const EMPTY_FORM = {
   description: "",
 };
 
+const MAX_ATTACHMENTS = 5;
+const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+const ALLOWED_ATTACHMENT_TYPES = new Set([
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+]);
+const ALLOWED_ATTACHMENT_EXTENSIONS = /\.(pdf|jpe?g|png)$/i;
+
+function formatFileSize(bytes) {
+  if (bytes < 1024 * 1024) return `${Math.ceil(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export function SupportTicketButton() {
   const { data: session, isPending: isSessionPending } =
     authClient.useSession();
   const { locale, t } = useLocale();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [attachments, setAttachments] = useState([]);
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
+  const fileInputRef = useRef(null);
 
   const canRender = !isSessionPending && Boolean(session?.user);
 
@@ -76,10 +92,12 @@ export function SupportTicketButton() {
     }
 
     startTransition(async () => {
-      const result = await createSupportTicketAction({
-        ...form,
-        locale,
-      });
+      const formData = new FormData();
+      Object.entries(form).forEach(([key, value]) => formData.set(key, value));
+      formData.set("locale", locale);
+      attachments.forEach((file) => formData.append("attachments", file));
+
+      const result = await createSupportTicketAction(formData);
 
       if (result.success) {
         toast.success(t("support.feedback.received"));
@@ -88,6 +106,8 @@ export function SupportTicketButton() {
           name: session.user.name ?? "",
           email: session.user.email ?? "",
         });
+        setAttachments([]);
+        if (fileInputRef.current) fileInputRef.current.value = "";
         setOpen(false);
         return;
       }
@@ -95,10 +115,52 @@ export function SupportTicketButton() {
       const message =
         result.error === "Not authenticated"
           ? t("support.feedback.notAuthenticated")
+          : result.error === "Invalid attachments"
+            ? t("support.validation.attachmentsInvalid")
           : t("support.feedback.failed");
       setError(message);
       toast.error(message);
     });
+  }
+
+  function handleFilesSelected(event) {
+    const selectedFiles = Array.from(event.target.files || []);
+    const nextAttachments = [...attachments, ...selectedFiles];
+
+    if (nextAttachments.length > MAX_ATTACHMENTS) {
+      setError(t("support.validation.attachmentsCount"));
+      event.target.value = "";
+      return;
+    }
+
+    if (
+      nextAttachments.some(
+        (file) =>
+          file.size <= 0 ||
+          !ALLOWED_ATTACHMENT_TYPES.has(file.type) ||
+          !ALLOWED_ATTACHMENT_EXTENSIONS.test(file.name),
+      )
+    ) {
+      setError(t("support.validation.attachmentsType"));
+      event.target.value = "";
+      return;
+    }
+
+    const totalSize = nextAttachments.reduce((sum, file) => sum + file.size, 0);
+    if (totalSize > MAX_ATTACHMENT_BYTES) {
+      setError(t("support.validation.attachmentsSize"));
+      event.target.value = "";
+      return;
+    }
+
+    setAttachments(nextAttachments);
+    setError("");
+    event.target.value = "";
+  }
+
+  function removeAttachment(index) {
+    setAttachments((files) => files.filter((_, fileIndex) => fileIndex !== index));
+    setError("");
   }
 
   return (
@@ -120,7 +182,7 @@ export function SupportTicketButton() {
       </Button>
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className="sm:max-w-xl">
+        <DialogContent className="max-h-[calc(100vh-2rem)] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
             <DialogTitle>{t("support.dialogTitle")}</DialogTitle>
             <DialogDescription>
@@ -230,6 +292,51 @@ export function SupportTicketButton() {
                 rows={6}
                 disabled={isPending}
               />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="support-attachments">
+                {t("support.fields.attachments")}
+              </Label>
+              <Input
+                ref={fileInputRef}
+                id="support-attachments"
+                type="file"
+                multiple
+                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                onChange={handleFilesSelected}
+                disabled={isPending || attachments.length >= MAX_ATTACHMENTS}
+              />
+              <p className="text-xs text-muted-foreground">
+                {t("support.attachments.hint")}
+              </p>
+              {attachments.length ? (
+                <ul className="space-y-2">
+                  {attachments.map((file, index) => (
+                    <li
+                      key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
+                      className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm"
+                    >
+                      <Paperclip className="h-4 w-4 shrink-0" />
+                      <span className="min-w-0 flex-1 truncate">{file.name}</span>
+                      <span className="shrink-0 text-muted-foreground">
+                        {formatFileSize(file.size)}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        onClick={() => removeAttachment(index)}
+                        disabled={isPending}
+                        aria-label={t("support.attachments.remove")}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
 
             <DialogFooter>

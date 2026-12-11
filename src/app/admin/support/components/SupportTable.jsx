@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { format } from "date-fns";
+import { Download, Paperclip } from "lucide-react";
 import { toast } from "sonner";
 import { useLocale } from "@/lib/locale-context";
 import { SUPPORT_TICKET_STATUSES } from "@/lib/support-ticket";
@@ -37,6 +38,11 @@ const statusVariant = {
   resolved: "secondary",
   closed: "outline",
 };
+
+function formatFileSize(bytes) {
+  if (bytes < 1024 * 1024) return `${Math.ceil(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
 
 export default function SupportTable({
   tickets: initialTickets,
@@ -258,6 +264,33 @@ export default function SupportTable({
                   {detailTicket.description}
                 </p>
               </div>
+              {detailTicket.attachments?.length ? (
+                <div className="space-y-2">
+                  <strong>{t("support.attachments.title")}:</strong>
+                  <ul className="space-y-2">
+                    {detailTicket.attachments.map((attachment) => (
+                      <li
+                        key={attachment.id}
+                        className="flex items-center gap-2 rounded-md border p-2"
+                      >
+                        <Paperclip className="h-4 w-4 shrink-0" />
+                        <span className="min-w-0 flex-1 truncate">
+                          {attachment.filename}
+                        </span>
+                        <span className="shrink-0 text-muted-foreground">
+                          {formatFileSize(attachment.sizeBytes)}
+                        </span>
+                        <Button asChild type="button" variant="outline" size="sm">
+                          <a href={`/api/support/attachments/${attachment.id}`}>
+                            <Download className="h-4 w-4" />
+                            {t("support.attachments.download")}
+                          </a>
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
             </div>
           ) : null}
         </DialogContent>

@@ -362,10 +362,21 @@
       "type": "Type",
       "subject": "Sujet",
       "description": "Description",
+      "attachments": "Pièces jointes (facultatif)",
       "status": "Statut"
     },
     "validation": {
-      "required": "Veuillez remplir tous les champs obligatoires."
+      "required": "Veuillez remplir tous les champs obligatoires.",
+      "attachmentsCount": "Vous pouvez joindre jusqu’à 5 fichiers.",
+      "attachmentsSize": "L’ensemble des pièces jointes ne doit pas dépasser 10 Mo.",
+      "attachmentsType": "Seuls les fichiers PDF, JPG et PNG non vides sont autorisés.",
+      "attachmentsInvalid": "Une ou plusieurs pièces jointes sont invalides. Sélectionnez des fichiers PDF, JPG ou PNG d’une taille totale maximale de 10 Mo."
+    },
+    "attachments": {
+      "hint": "PDF, JPG ou PNG · jusqu’à 5 fichiers · 10 Mo au total",
+      "remove": "Supprimer la pièce jointe",
+      "download": "Télécharger",
+      "title": "Pièces jointes"
     },
     "feedback": {
       "received": "Votre ticket a bien été reçu et est en cours de traitement.",

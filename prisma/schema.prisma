@@ -348,8 +348,23 @@ model SupportTicket {
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
   user        User?             @relation(fields: [userId], references: [id])
+  attachments SupportAttachment[]
 
   @@map("support_tickets")
+}
+
+model SupportAttachment {
+  id              Int           @id @default(autoincrement())
+  supportTicketId Int
+  filename        String
+  storageKey      String        @unique
+  mimeType        String
+  sizeBytes       Int
+  createdAt       DateTime      @default(now())
+  supportTicket   SupportTicket @relation(fields: [supportTicketId], references: [id], onDelete: Cascade)
+
+  @@index([supportTicketId])
+  @@map("support_attachments")
 }
 
 enum UserRole {

@@ -362,10 +362,21 @@
       "type": "Type",
       "subject": "Subject",
       "description": "Description",
+      "attachments": "Attachments (optional)",
       "status": "Status"
     },
     "validation": {
-      "required": "Please complete all required fields."
+      "required": "Please complete all required fields.",
+      "attachmentsCount": "You can attach up to 5 files.",
+      "attachmentsSize": "All attachments together may not exceed 10 MB.",
+      "attachmentsType": "Only non-empty PDF, JPG and PNG files are allowed.",
+      "attachmentsInvalid": "One or more attachments are invalid. Please select PDF, JPG or PNG files totaling no more than 10 MB."
+    },
+    "attachments": {
+      "hint": "PDF, JPG or PNG · up to 5 files · 10 MB total",
+      "remove": "Remove attachment",
+      "download": "Download",
+      "title": "Attachments"
     },
     "feedback": {
       "received": "Your ticket has been received and is being processed.",

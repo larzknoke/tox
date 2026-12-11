@@ -19,6 +19,15 @@ async function getSupportTickets() {
           email: true,
         },
       },
+      attachments: {
+        select: {
+          id: true,
+          filename: true,
+          mimeType: true,
+          sizeBytes: true,
+        },
+        orderBy: { createdAt: "asc" },
+      },
     },
     orderBy: { createdAt: "desc" },
   });
