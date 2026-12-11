@@ -132,11 +132,11 @@ function UserTable({ users, session, messages }) {
         <TableCaption>{messages?.tableCaption ?? "All Users"}</TableCaption>
         <TableHeader>
           <TableRow>
-            {/* <TableHead>
+            <TableHead>
               {messages?.table?.organization ??
                 messages?.organization ??
                 "Organisation"}
-            </TableHead> */}
+            </TableHead>
             <TableHead>{messages?.table?.name ?? "Name"}</TableHead>
             <TableHead>{messages?.table?.email ?? "Email"}</TableHead>
             <TableHead>{messages?.table?.role ?? "Role"}</TableHead>
@@ -149,9 +149,9 @@ function UserTable({ users, session, messages }) {
         <TableBody>
           {filteredUsers.map((user) => (
             <TableRow key={user.id}>
-              {/* <TableCell className="font-medium">
+              <TableCell className="font-medium">
                 {getOrganization(user)}
-              </TableCell> */}
+              </TableCell>
               <TableCell className="font-medium">{user.name}</TableCell>
               <TableCell>{user.email}</TableCell>
               <TableCell>{getRoleBadge(user.role)}</TableCell>
